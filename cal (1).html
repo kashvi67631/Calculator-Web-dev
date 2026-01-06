@@ -1,0 +1,123 @@
+<html>
+<head>
+    <title>Calculator</title>
+    <style>
+        body {
+            background-color: rgb(67, 181, 71);
+            font-family: Arial, sans-serif;
+        }
+
+        /* Calculator box design */
+        #calc-box {
+            width: 300px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #3aa653;
+            border-radius: 10px;
+            box-shadow: 0 0 10px black;
+            text-align: center;
+        }
+
+        /* Display bar */
+        #display {
+            width: 90%;
+            height: 40px;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        /* Button Grid */
+        #buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        /* Button styling */
+        #buttons button {
+            padding: 15px;
+            font-size: 20px;
+            border: none;
+            background: #eeeeee;
+            border-radius: 5px;
+            box-shadow: 2px 2px 5px #444;
+        }
+
+        #buttons button:hover {
+            background: #ddd;
+        }
+
+        /* Clear button */
+        .clear-btn {
+            background: red !important;
+            color: white;
+            grid-column: span 3;
+        }
+
+        /* Title */
+        h1 {
+            text-align: center;
+            width: 160px;
+            margin: 0 auto;
+            background-color: rgba(48, 165, 95, 0.595);
+            margin-top: 15px;
+        }
+
+    </style>
+</head>
+
+<body>
+    <br>
+    <hr>
+    <h1>Calculator</h1>
+    <hr>
+    <div id="calc-box">
+
+        <input id="display" type="text" readonly>
+
+        <div id="buttons">
+            <button onclick="press('1')">1</button>
+            <button onclick="press('2')">2</button>
+            <button onclick="press('3')">3</button>
+
+            <button onclick="press('4')">4</button>
+            <button onclick="press('5')">5</button>
+            <button onclick="press('6')">6</button>
+
+            <button onclick="press('7')">7</button>
+            <button onclick="press('8')">8</button>
+            <button onclick="press('9')">9</button>
+
+            <button onclick="press('0')">0</button>
+            <button onclick="press('+')">+</button>
+            <button onclick="press('-')">-</button>
+
+            <button onclick="press('*')">*</button>
+            <button onclick="press('/')">/</button>
+            <button onclick="calculate()">=</button>
+
+            <button class="clear-btn" onclick="clearDisplay()">C</button>
+        </div>
+    </div>
+<script>
+        let screen = document.getElementById("display");
+
+function press(num) {
+    screen.value += num;
+}
+
+function clearDisplay() {
+    screen.value = "";
+}
+
+function calculate() {
+    try {
+        screen.value = eval(screen.value);
+    } catch {
+        screen.value = "Error";
+    }
+}
+
+    </script>
+</body>
+</html>
